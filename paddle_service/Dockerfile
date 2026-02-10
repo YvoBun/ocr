@@ -4,9 +4,14 @@ FROM ${PADDLE_IMAGE}
 RUN apt-get update -o Acquire::ForceIPv4=true && apt-get install -y --no-install-recommends \
     libgl1 \
     libglib2.0-0 \
+    libsm6 \
+    libxext6 \
+    libxrender1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+
+RUN mkdir -p /app/shared_data
 
 COPY requirements.txt .
 RUN --mount=type=cache,target=/root/.cache/pip \
